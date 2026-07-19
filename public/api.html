@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Library</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            background: #0f172a;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-700 opacity-30 blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-8 py-20">
+            <div class="text-center">
+                <h1 class="text-6xl font-black">📚 Digital Library</h1>
+                <p class="mt-6 text-gray-300 text-xl">Browse the books available through your Laravel API.</p>
+                <button
+                    id="fetchBooks"
+                    class="mt-10 bg-indigo-600 hover:bg-indigo-500 px-8 py-4 rounded-xl text-lg font-semibold transition duration-300 shadow-xl hover:scale-105"
+                >
+                    Fetch Books
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div id="loading" class="hidden text-center py-16">
+        <div class="animate-spin rounded-full h-16 w-16 border-4 border-indigo-500 border-t-transparent mx-auto"></div>
+        <p class="mt-4 text-gray-400 text-lg">Loading books...</p>
+    </div>
+
+    <section class="max-w-7xl mx-auto px-8 pb-20">
+        <div id="bookList" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+
+    <script src="/api.js"></script>
+</body>
+</html>
